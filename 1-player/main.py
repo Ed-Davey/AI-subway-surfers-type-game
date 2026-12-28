@@ -100,12 +100,14 @@ def play():
         player.center = (lane_centres[state.player_lane], player_y)
         pygame.draw.rect(screen, "#55c5ff", player)
 
+        tick_progress = 0.0 if state.game_over else elapsed_ms / tick_ms
         for obstacle in state.obstacles:
             if obstacle.distance > 0 or state.game_over:
                 block = pygame.Rect(0, 0, 42, 24)
+                draw_distance = obstacle.distance - tick_progress
                 block.center = (
                     lane_centres[obstacle.lane],
-                    player_y - obstacle.distance * 36,
+                    round(player_y - draw_distance * 36),
                 )
                 pygame.draw.rect(screen, "#ff9457", block)
 
